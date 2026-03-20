@@ -16,7 +16,7 @@
 | 語言 | Python 3.13+ |
 | Web Framework | FastAPI |
 | 套件管理 | uv |
-| 資料庫 | MariaDB（via Docker）|
+| 資料庫 | PostgreSQL（via Docker）|
 | ORM | SQLModel / SQLAlchemy（Async）|
 | 資料庫 GUI | DbGate（via Docker）|
 

@@ -86,14 +86,13 @@ FASTAPI_APP_ENVIRONMENT=dev
 SESSION_SECRET=your_super_secret_key_here  # ← 請改成任意隨機字串
 
 # Database Connection Settings
-DB_HOST=mariadb
-DB_PORT=3306
+DB_HOST=postgres
+DB_PORT=5432
 
-# MariaDB Settings (Docker)
-MARIADB_ROOT_PASSWORD=rootpassword
-MARIADB_DATABASE=online_mall
-MARIADB_USER=mall_user
-MARIADB_PASSWORD=mall_user_password
+# PostgreSQL Settings (Docker)
+POSTGRES_DB=online_mall
+POSTGRES_USER=mall_user
+POSTGRES_PASSWORD=mall_user_password
 ```
 
 > [!IMPORTANT]
@@ -204,9 +203,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from shared import init_db
 from shared.sessions import SessionMiddleware
-from shared.redis import init_redis, close_redis
-from shared.storage import init_storage
-from shared.lakefs import init_lakefs
 from routers import items  # ← 新增這行：匯入 items router
 import os
 import secrets
@@ -214,11 +210,7 @@ import secrets
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     await init_db()
-    await init_redis()
-    await init_storage()
-    await init_lakefs()
     yield
-    await close_redis()
 
 app = FastAPI(lifespan=lifespan)
 
